@@ -71,7 +71,7 @@ $manifest['description'] = __(
  *         REST GET /fw-bookings/v1/availability; filter fw_ext_bookings_busy for other calendars.
  */
 
-$manifest['version']    = '1.0.5';
+$manifest['version']    = '1.0.6';
 $manifest['display']    = true;
 $manifest['standalone'] = true;
 $manifest['thumbnail']  = 'thumbnail.svg';

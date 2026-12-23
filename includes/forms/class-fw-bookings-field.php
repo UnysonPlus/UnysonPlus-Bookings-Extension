@@ -172,8 +172,9 @@ class FW_Option_Type_Form_Builder_Item_Booking extends FW_Option_Type_Form_Build
 					<?php if ( $slots ) : ?>
 						<label><span><?php esc_html_e( 'Day', 'fw' ); ?></span>
 							<input type="date" name="<?php echo esc_attr( $name ); ?>[date]" value="<?php echo esc_attr( $v['date'] ); ?>" min="<?php echo esc_attr( $today ); ?>" data-bk-a<?php echo $req ? ' required' : ''; ?>></label>
+						<?php // Step = one minute: a slot-length step counts from 00:00, so a 06:30 slot of 90 minutes failed the browser's check. The server checks the slot. ?>
 						<label><span><?php esc_html_e( 'Time', 'fw' ); ?></span>
-							<input type="time" name="<?php echo esc_attr( $name ); ?>[time]" value="<?php echo esc_attr( $v['time'] ); ?>" step="<?php echo (int) $s['slot_minutes'] * 60; ?>" data-bk-time<?php echo $req ? ' required' : ''; ?>></label>
+							<input type="time" name="<?php echo esc_attr( $name ); ?>[time]" value="<?php echo esc_attr( $v['time'] ); ?>" step="60" data-bk-time<?php echo $req ? ' required' : ''; ?>></label>
 					<?php else : ?>
 						<label><span><?php esc_html_e( 'Check-in', 'fw' ); ?></span>
 							<input type="date" name="<?php echo esc_attr( $name ); ?>[start]" value="<?php echo esc_attr( $v['start'] ); ?>" min="<?php echo esc_attr( $today ); ?>" data-bk-a<?php echo $req ? ' required' : ''; ?>></label>

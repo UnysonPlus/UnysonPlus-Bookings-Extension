@@ -22,6 +22,23 @@ class FW_Bookings_Bookables {
 		add_action( 'save_post_' . self::POST_TYPE, array( __CLASS__, '_save' ), 10, 2 );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( __CLASS__, '_columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( __CLASS__, '_column' ), 10, 2 );
+		add_filter( 'fw_starter_site_records', array( __CLASS__, '_starter_site' ) );
+	}
+
+	/**
+	 * A Starter Site carries the bookables its booking forms offer, with their settings, and the form's
+	 * choice of them is pointed at the new ones on import. The owner's address and calendar feeds stay home.
+	 */
+	public static function _starter_site( $types ) {
+		$types[ self::POST_TYPE ] = array(
+			'extension' => 'bookings',
+			'meta'      => array( self::META ),
+			'private'   => array( 'notify_email', 'ical_import' ),
+			'ids'       => array( 'bookable' ),
+			'keyed'     => array( 'choose' ),
+			'sanitize'  => array( __CLASS__, 'sanitize' ),
+		);
+		return $types;
 	}
 
 	public static function register() {
