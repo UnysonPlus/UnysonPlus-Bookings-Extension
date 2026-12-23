@@ -4,11 +4,15 @@
 	--fw-bk-muted: color-mix(in srgb, currentColor 62%, transparent);
 	--fw-bk-line: color-mix(in srgb, currentColor 16%, transparent);
 	--fw-bk-soft: color-mix(in srgb, currentColor 6%, transparent);
-	--fw-bk-accent: var(--fw-color-primary, #2f74e6);
+	--fw-bk-accent: var(--fw-color-primary, var(--color-primary, #2f74e6));
 	--fw-bk-accent-ink: #fff;
 	--fw-bk-accent-soft: color-mix(in srgb, var(--fw-bk-accent) 16%, transparent);
 	--fw-bk-taken: color-mix(in srgb, currentColor 32%, transparent);
 	margin: 0 0 .5rem;
+}
+/* The accent follows the site's Primary colour, which may be light: dark text on a light accent, white on a dark one. */
+@supports (color: oklch(from red l c h)) {
+	.fw-bk { --fw-bk-accent-ink: oklch(from var(--fw-bk-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0); }
 }
 .fw-bk *, .fw-bk *::before, .fw-bk *::after { box-sizing: border-box; }
 .fw-bk.is-loading .fw-bk__months { opacity: .6; transition: opacity .2s; }
@@ -24,7 +28,7 @@
 .fw-bk__dow, .fw-bk__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .fw-bk__dow span { font-size: .75rem; color: var(--fw-bk-muted); text-align: center; padding: 4px 0 6px; }
 .fw-bk__day { position: relative; aspect-ratio: 1; min-height: 36px; margin: 1px 0; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; font-size: .9375rem; font-variant-numeric: tabular-nums; cursor: pointer; border-radius: 999px; }
-.fw-bk__day:hover:not(:disabled) { background: var(--fw-bk-soft); }
+.fw-bk__day:hover:not(:disabled):not(.is-start):not(.is-end) { background: var(--fw-bk-soft); }
 .fw-bk__day:focus-visible { outline: 2px solid var(--fw-bk-accent); outline-offset: 1px; }
 .fw-bk__day.is-peak::after { content: ""; position: absolute; left: 50%; bottom: 12%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; opacity: .55; }
 .fw-bk__day.is-past { color: var(--fw-bk-taken); cursor: default; }
